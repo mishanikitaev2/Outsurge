@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Вход в аккаунт{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container" style="max-width: 400px; margin: 0 auto;">
+        <h1 style="text-align: center;">Вход в Аккаунт</h1>
+
+        <form id="loginForm" style="margin-top: 32px;">
+            <div class="os-about-card">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <input type="email" id="email" placeholder="Email" class="form-control" required>
+                    <input type="password" id="password" placeholder="Пароль" class="form-control" required>
+                    <button type="submit" class="os-btn os-btn-primary os-btn-lg" style="width: 100%;">Войти</button>
+                </div>
+
+                <p style="text-align: center; margin-top: 20px;">Нет аккаунта? <a href="{{ url_for('register') }}" style="color: var(--os-primary); font-weight: 700;">Регистрация</a></p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const response = await fetch('{{ url_for("api_login") }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email, password})
+        });
+
+        const data = await response.json();
+        if (data.success) {
+            window.location.href = data.redirect;
+        } else {
+            alert(data.error);
+        }
+    });
+</script>
+{% endblock %}

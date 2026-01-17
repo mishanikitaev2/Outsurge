@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Коллекции - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Наши Коллекции{% endblock %}
+
+{% block content %}
+<section class="os-hero">
+    <div class="os-container">
+        <div style="position: relative; z-index: 2;">
+            <h1>Наши Коллекции</h1>
+            <p style="font-size: 18px; margin-bottom: 0;">Откройте каждую коллекцию OutSurge</p>
+        </div>
+    </div>
+</section>
+
+<!-- CLASSIC COLLECTION -->
+<section class="os-section">
+    <div class="os-container">
+        <h2 style="margin-bottom: 24px;">Classic Collection</h2>
+        <p style="margin-bottom: 24px;">Наша базовая коллекция — вневременные вещи, которые никогда не выходят из моды.</p>
+        <div class="os-grid">
+            {% for product in products %}
+                {% if product.collection == 'classic' %}
+                <div class="os-card">
+                    <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px;"></div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="os-card-footer">
+                        <span class="os-price">€{{ product.price }}</span>
+                        <button class="os-btn os-btn-sm os-btn-primary" onclick="addToCart({{ product.id }})">В корзину</button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVE COLLECTION -->
+<section class="os-section os-section-alt">
+    <div class="os-container">
+        <h2 style="margin-bottom: 24px;">Active Collection</h2>
+        <p style="margin-bottom: 24px;">Для тех, кто ведёт активный образ жизни. Комфорт и стиль в одном.</p>
+        <div class="os-grid">
+            {% for product in products %}
+                {% if product.collection == 'active' %}
+                <div class="os-card">
+                    <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px;"></div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="os-card-footer">
+                        <span class="os-price">€{{ product.price }}</span>
+                        <button class="os-btn os-btn-sm os-btn-primary" onclick="addToCart({{ product.id }})">В корзину</button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- PREMIUM COLLECTION -->
+<section class="os-section">
+    <div class="os-container">
+        <h2 style="margin-bottom: 24px;">Premium Collection</h2>
+        <p style="margin-bottom: 24px;">Элитная линия для тех, кто ценит качество и эксклюзивность.</p>
+        <div class="os-grid">
+            {% for product in products %}
+                {% if product.collection == 'premium' %}
+                <div class="os-card">
+                    <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px;"></div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="os-card-footer">
+                        <span class="os-price">€{{ product.price }}</span>
+                        <button class="os-btn os-btn-sm os-btn-primary" onclick="addToCart({{ product.id }})">В корзину</button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

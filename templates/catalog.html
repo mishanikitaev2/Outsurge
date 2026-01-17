@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Каталог товаров{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+            <h1>Все Товары</h1>
+            <a href="{{ url_for('search') }}" class="os-btn os-btn-secondary">🔍 Расширенный поиск</a>
+        </div>
+
+        <div class="os-grid">
+            {% for product in products %}
+            <div class="os-card">
+                <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">{{ product.name }}</div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <p style="font-size: 12px; color: var(--os-gray-600); margin-bottom: 12px;">Размеры: {{ product.sizes|join(', ') }}</p>
+                <div class="os-card-footer">
+                    <span class="os-price">€{{ product.price }}</span>
+                    <button class="os-btn os-btn-sm os-btn-primary" onclick="openSizeSelector({{ product.id }})">В корзину</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

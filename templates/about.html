@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}О Нас - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}О бренде{% endblock %}
+
+{% block content %}
+<section class="os-hero">
+    <div class="os-container">
+        <div style="position: relative; z-index: 2;">
+            <h1>О OutSurge</h1>
+            <p style="font-size: 18px; margin-bottom: 0;">Бренд, который ценит качество и стиль</p>
+        </div>
+    </div>
+</section>
+
+<section class="os-section">
+    <div class="os-container">
+        <div class="os-grid">
+            <div class="os-about-card">
+                <h3>🎨 Наша Миссия</h3>
+                <p>OutSurge создан для людей, которые хотят выглядеть стильно, не теряя комфорта. Каждая вещь разработана с учётом качества и долговечности.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>🌍 Глобальное Сообщество</h3>
+                <p>Мы доставляем в 180+ стран и гордимся быть частью глобального сообщества модников, которые ценят инновации и стиль.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>♻️ Устойчивость</h3>
+                <p>Все наши материалы этически собраны и изготовлены с минимальным воздействием на окружающую среду.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>💪 Сообщество</h3>
+                <p>OutSurge — это не просто бренд, это сообщество людей, которые делятся своей страстью к моде и стилю.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="os-section os-section-alt">
+    <div class="os-container text-center">
+        <h2>Присоединяйтесь к OutSurge</h2>
+        <p style="margin-bottom: 20px;">Начните свой путь к стильной жизни уже сегодня</p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('catalog') }}" class="os-btn os-btn-primary os-btn-lg">Перейти в Каталог</a>
+            <a href="{{ url_for('collections') }}" class="os-btn os-btn-secondary os-btn-lg">Посмотреть Коллекции</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Поиск{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container">
+        <!-- SEARCH FORM -->
+        <form method="GET" action="{{ url_for('search') }}" style="margin-bottom: 32px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; margin-bottom: 20px;">
+                <input type="text" name="q" placeholder="Поиск товаров..." value="{{ query }}" class="form-control" style="padding: 12px;">
+                <select name="category" class="form-control" style="padding: 12px;">
+                    <option value="">Все категории</option>
+                    <option value="shirts">Футболки</option>
+                    <option value="hoodies">Толстовки</option>
+                    <option value="pants">Штаны</option>
+                    <option value="jackets">Куртки</option>
+                    <option value="accessories">Аксессуары</option>
+                </select>
+                <select name="sort" class="form-control" style="padding: 12px;">
+                    <option value="">Сортировка</option>
+                    <option value="price-low">Дешевле</option>
+                    <option value="price-high">Дороже</option>
+                </select>
+                <button type="submit" class="os-btn os-btn-primary">Поиск</button>
+            </div>
+        </form>
+
+        <!-- RESULTS -->
+        <div style="margin-bottom: 16px;">
+            <p style="color: var(--os-gray-600);">Найдено товаров: <strong>{{ products|length }}</strong></p>
+        </div>
+
+        {% if products %}
+        <div class="os-grid">
+            {% for product in products %}
+            <div class="os-card">
+                <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">{{ product.name }}</div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="os-card-footer">
+                    <span class="os-price">€{{ product.price }}</span>
+                    <button class="os-btn os-btn-sm os-btn-primary" onclick="addToCart({{ product.id }})">В корзину</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="os-about-card" style="text-align: center;">
+            <h3>Ничего не найдено 😢</h3>
+            <p>Попробуйте другой поиск или отправьтесь в <a href="{{ url_for('catalog') }}">каталог</a></p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

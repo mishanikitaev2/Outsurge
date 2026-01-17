@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Корзина покупок{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container">
+        <h1>Ваша Корзина</h1>
+
+        {% if cart_items %}
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-top: 32px;">
+            <div>
+                <div class="os-grid" style="grid-template-columns: 1fr;">
+                    {% for item in cart_items %}
+                    <div class="os-card" data-product="{{ item.product_id }}" data-size="{{ item.size }}" data-price="{{ item.price }}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h3 style="margin: 0;">{{ item.name or 'Товар #' ~ item.product_id }}</h3>
+                            <button class="remove-btn" data-product="{{ item.product_id }}" style="background: #c01537; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">✕</button>
+                        </div>
+                        <p>Размер: <strong>{{ item.size }}</strong></p>
+                        
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                            <span style="color: #888;">Количество:</span>
+                            <button class="qty-minus" data-product="{{ item.product_id }}" data-size="{{ item.size }}" style="background: #218085; color: white; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">−</button>
+                            <input type="number" class="qty-input" value="{{ item.quantity }}" min="1" data-product="{{ item.product_id }}" style="width: 50px; padding: 6px; border: 1px solid #f0e5d8; border-radius: 6px; text-align: center; font-weight: 600;">
+                            <button class="qty-plus" data-product="{{ item.product_id }}" data-size="{{ item.size }}" style="background: #218085; color: white; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">+</button>
+                        </div>
+                        
+                        <p>Цена: <strong>€{{ item.price }}</strong></p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <div class="os-about-card">
+                    <h3>Итого</h3>
+                    <p style="font-size: 24px; font-weight: 700; color: #218085; margin: 16px 0;" id="totalPrice">€0.00</p>
+                    <a href="{{ url_for('checkout') }}" class="os-btn os-btn-primary" style="width: 100%; display: block; text-align: center;">Оформить Заказ</a>
+                    <a href="{{ url_for('catalog') }}" class="os-btn os-btn-secondary" style="width: 100%; margin-top: 12px; display: block; text-align: center;">Продолжить Покупки</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; margin-top: 32px; padding: 40px; background: #faf8f5; border-radius: 12px;">
+            <h2>Ваша корзина пуста 😢</h2>
+            <p>Добавьте товары в корзину, чтобы продолжить покупки</p>
+            <a href="{{ url_for('catalog') }}" class="os-btn os-btn-primary" style="margin-top: 20px; display: inline-block;">В Каталог</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+function updateTotal() {
+  let total = 0;
+  document.querySelectorAll('.os-card').forEach(card => {
+    const price = parseFloat(card.getAttribute('data-price')) || 0;
+    const qtyInput = card.querySelector('.qty-input');
+    const qty = parseInt(qtyInput.value) || 0;
+    total += price * qty;
+  });
+  document.getElementById('totalPrice').textContent = '€' + total.toFixed(2);
+}
+
+document.querySelectorAll('.qty-minus').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const productId = this.getAttribute('data-product');
+    const size = this.getAttribute('data-size');
+    const input = document.querySelector(`.qty-input[data-product="${productId}"]`);
+    let qty = parseInt(input.value);
+    qty--;
+    if (qty <= 0) {
+      fetch('/api/cart/remove', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({product_id: productId, size: size})});
+      document.querySelector(`[data-product="${productId}"][data-size="${size}"]`).remove();
+      if (document.querySelectorAll('.os-card').length === 0) setTimeout(() => location.reload(), 300);
+    } else {
+      input.value = qty;
+      fetch('/api/cart/update', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({product_id: productId, size: size, quantity: qty})});
+    }
+    updateTotal();
+  });
+});
+
+document.querySelectorAll('.qty-plus').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const productId = this.getAttribute('data-product');
+    const size = this.getAttribute('data-size');
+    const input = document.querySelector(`.qty-input[data-product="${productId}"]`);
+    let qty = parseInt(input.value);
+    qty++;
+    input.value = qty;
+    fetch('/api/cart/update', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({product_id: productId, size: size, quantity: qty})});
+    updateTotal();
+  });
+});
+
+document.querySelectorAll('.qty-input').forEach(input => {
+  input.addEventListener('change', function() {
+    const productId = this.getAttribute('data-product');
+    const card = document.querySelector(`[data-product="${productId}"]`);
+    const size = card.getAttribute('data-size');
+    let qty = parseInt(this.value);
+    if (qty <= 0 || isNaN(qty)) { qty = 1; this.value = 1; }
+    fetch('/api/cart/update', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({product_id: productId, size: size, quantity: qty})});
+    updateTotal();
+  });
+});
+
+document.querySelectorAll('.remove-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const productId = this.getAttribute('data-product');
+    const card = document.querySelector(`[data-product="${productId}"]`);
+    const size = card.getAttribute('data-size');
+    fetch('/api/cart/remove', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({product_id: productId, size: size})});
+    card.remove();
+    updateTotal();
+    if (document.querySelectorAll('.os-card').length === 0) setTimeout(() => location.reload(), 300);
+  });
+});
+
+updateTotal();
+</script>
+{% endblock %}

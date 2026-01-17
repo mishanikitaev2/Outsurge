@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Регистрация{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container" style="max-width: 400px; margin: 0 auto;">
+        <h1 style="text-align: center;">Создать Аккаунт</h1>
+
+        <form style="margin-top: 32px;">
+            <div class="os-about-card">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <input type="text" placeholder="Имя" class="form-control" required>
+                    <input type="email" placeholder="Email" class="form-control" required>
+                    <input type="password" placeholder="Пароль" class="form-control" required>
+                    <input type="password" placeholder="Подтвердите пароль" class="form-control" required>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" required>
+                        <span>Я согласен с <a href="{{ url_for('terms') }}" style="color: var(--os-primary);">условиями использования</a></span>
+                    </label>
+                    <button type="submit" class="os-btn os-btn-primary os-btn-lg" style="width: 100%;">Создать Аккаунт</button>
+                </div>
+
+                <p style="text-align: center; margin-top: 20px;">Уже есть аккаунт? <a href="{{ url_for('login') }}" style="color: var(--os-primary); font-weight: 700;">Вход</a></p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

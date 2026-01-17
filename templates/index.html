@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}OutSurge - Premium Fashion Brand{% endblock %}
+
+{% block breadcrumb %}{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="os-hero" id="hero">
+    <div class="os-container">
+        <div style="position: relative; z-index: 2;">
+            <h1>Добро Пожаловать в OutSurge</h1>
+            <p style="font-size: 18px; margin-bottom: 20px;">Премиум одежда для тех, кто ценит качество и стиль</p>
+            <div style="display: flex; gap: 12px;">
+                <a href="{{ url_for('catalog') }}" class="os-btn os-btn-primary os-btn-lg">Перейти в Каталог</a>
+                <a href="{{ url_for('collections') }}" class="os-btn os-btn-secondary os-btn-lg">Посмотреть Коллекции</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="os-section" id="about">
+    <div class="os-container">
+        <h2 style="text-align: center; margin-bottom: 32px;">Почему Выбирают OutSurge?</h2>
+        <div class="os-grid">
+            <div class="os-about-card">
+                <h3>✨ Премиум Качество</h3>
+                <p>Все наши товары изготовлены из лучших материалов и проходят строгий контроль качества.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>🌍 Бесплатная Доставка</h3>
+                <p>Бесплатная доставка для заказов от €100 по всей Гейропе.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>↩️ 30 Дней Возврата</h3>
+                <p>Если вам не понравилось — верните товар в течение 30 дней без вопросов.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>🎨 Трендовый Дизайн</h3>
+                <p>Наши дизайнеры постоянно следят за мировыми трендами и создают актуальные коллекции.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="os-section os-section-alt">
+    <div class="os-container">
+        <h2 style="text-align: center; margin-bottom: 32px;">Популярные Товары</h2>
+        <div class="os-grid">
+            {% for product in products[:3] %}
+            <div class="os-card">
+                <div style="background: linear-gradient(135deg, var(--os-primary-dark) 0%, var(--os-primary) 100%); height: 200px; border-radius: 12px; margin-bottom: 16px;"></div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="os-card-footer">
+                    <span class="os-price">€{{ product.price }}</span>
+                    <button class="os-btn os-btn-sm os-btn-primary" onclick="addToCart({{ product.id }})">В корзину</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align: center; margin-top: 32px;">
+            <a href="{{ url_for('catalog') }}" class="os-btn os-btn-primary os-btn-lg">Смотреть Все Товары</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTS SECTION -->
+<section class="os-section" id="contacts">
+    <div class="os-container">
+        <h2 style="text-align: center; margin-bottom: 32px;">Свяжитесь с Нами</h2>
+        <div class="os-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div class="os-about-card" style="text-align: center;">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:support@outsurge.com" style="color: var(--os-primary);">support@outsurge.com</a></p>
+            </div>
+
+            <div class="os-about-card" style="text-align: center;">
+                <h3>📍 Адрес</h3>
+                <p>Madrid, Spain</p>
+            </div>
+
+            <div class="os-about-card" style="text-align: center;">
+                <h3>📱 Телефон</h3>
+                <p><a href="tel:+34123456789" style="color: var(--os-primary);">+34 123 456 789</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function addToCart(productId) {
+        const size = prompt('Выберите размер: XS, S, M, L, XL');
+        if (!size) return;
+        
+        fetch('{{ url_for("add_to_cart") }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({product_id: productId, size: size, quantity: 1})
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Товар добавлен в корзину!');
+            }
+        });
+    }
+</script>
+{% endblock %}

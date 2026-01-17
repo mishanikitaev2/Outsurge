@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Часто Задаваемые Вопросы{% endblock %}
+
+{% block content %}
+
+<section class="os-section">
+  <div class="os-container">
+    <div class="os-section-head">
+      <h2>Часто Задаваемые Вопросы</h2>
+      <p>Найди ответы на самые популярные вопросы о нашем бренде, доставке и товарах.</p>
+    </div>
+
+    <div class="os-faq-container">
+      {% for category in faq_data %}
+      <div class="os-faq-category">
+        <h3 style="margin-bottom: 24px; color: var(--os-primary-dark); font-size: 20px;">{{ category.category }}</h3>
+        
+        <div class="os-faq-items">
+          {% for item in category.questions %}
+          <div class="os-faq-item">
+            <button class="os-faq-toggle" onclick="toggleFAQ(this)">
+              <span class="os-faq-question">{{ item.q }}</span>
+              <span class="os-faq-icon">+</span>
+            </button>
+            <div class="os-faq-answer">
+              <p>{{ item.a }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .os-faq-container {
+    display: grid;
+    gap: 48px;
+  }
+
+  .os-faq-items {
+    display: grid;
+    gap: 16px;
+  }
+
+  .os-faq-item {
+    background: var(--os-white);
+    border: 1px solid var(--os-accent-beige);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .os-faq-item:hover {
+    border-color: var(--os-primary);
+    box-shadow: 0 8px 20px rgba(27, 58, 92, 0.1);
+  }
+
+  .os-faq-toggle {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .os-faq-toggle:hover {
+    background: rgba(240, 244, 252, 0.5);
+  }
+
+  .os-faq-question {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--os-primary-dark);
+    text-align: left;
+    margin: 0;
+  }
+
+  .os-faq-icon {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--os-primary);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .os-faq-toggle.active .os-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .os-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.3s ease,
+                padding 0.3s ease;
+    border-top: 1px solid var(--os-accent-beige);
+  }
+
+  .os-faq-answer.active {
+    max-height: 500px;
+    opacity: 1;
+    padding: 20px;
+  }
+
+  .os-faq-answer p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--os-gray-600);
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  @keyframes slideDown {
+    from {
+      max-height: 0;
+      opacity: 0;
+    }
+    to {
+      max-height: 500px;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  function toggleFAQ(button) {
+    const answer = button.nextElementSibling;
+    button.classList.toggle('active');
+    answer.classList.toggle('active');
+  }
+</script>
+
+{% endblock %}

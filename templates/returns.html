@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Политика Возвратов - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Политика Возвратов{% endblock %}
+
+{% block content %}
+<section class="os-hero">
+    <div class="os-container">
+        <div style="position: relative; z-index: 2;">
+            <h1>Политика Возвратов</h1>
+            <p style="font-size: 18px; margin-bottom: 0;">Всё что нужно знать о возвратах и обменах</p>
+        </div>
+    </div>
+</section>
+
+<section class="os-section">
+    <div class="os-container" style="max-width: 800px; margin: 0 auto;">
+        <div class="os-grid" style="grid-template-columns: 1fr;">
+            <div class="os-about-card">
+                <h3>📋 30-Дневная Гарантия Возврата</h3>
+                <p>Если вы не полностью довольны покупкой, вы можете вернуть товар в течение 30 дней.</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>✅ Условия Возврата</h3>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li>Товар должен быть в оригинальном состоянии</li>
+                    <li>Все бирки должны быть на месте</li>
+                    <li>Товар не должен быть ношен или стиран</li>
+                </ul>
+            </div>
+
+            <div class="os-about-card">
+                <h3>🚚 Как Оформить Возврат</h3>
+                <ol style="margin: 0; padding-left: 20px;">
+                    <li>Отправьте email на returns@outsurge.com</li>
+                    <li>Мы предоставим вам адрес доставки</li>
+                    <li>Отправьте товар нам</li>
+                    <li>После получения мы обработаем возврат денег (5-7 дней)</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="os-section">
+    <div class="os-container">
+        <div style="background: var(--os-soft-beige); padding: 32px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; text-align: center;">
+            <a href="{{ url_for('index') }}" class="os-btn os-btn-secondary" style="width: 100%;">Главная</a>
+            <a href="{{ url_for('shipping') }}" class="os-btn os-btn-secondary" style="width: 100%;">Доставка</a>
+            <a href="{{ url_for('faq') }}" class="os-btn os-btn-secondary" style="width: 100%;">FAQ</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

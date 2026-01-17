@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Политика Конфиденциальности - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Политика Конфиденциальности{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container" style="max-width: 800px; margin: 0 auto;">
+        <h1>Политика Конфиденциальности</h1>
+        <p style="color: var(--os-gray-600); margin-bottom: 24px;">Последнее обновление: 16.01.2026</p>
+
+        <div class="os-guide-box" style="margin-top: 32px;">
+            <h2>1. Введение</h2>
+            <p>OutSurge («мы», «наш» или «компания») серьёзно относится к конфиденциальности ваших данных.</p>
+
+            <h2 style="margin-top: 24px;">2. Какие Данные Мы Собираем</h2>
+            <ul>
+                <li><strong>Личная информация:</strong> имя, email, телефон, адрес доставки</li>
+                <li><strong>Данные платежей:</strong> информация о карте (обработана Stripe, мы не храним её)</li>
+                <li><strong>Cookie:</strong> для улучшения опыта пользователя</li>
+            </ul>
+
+            <h2 style="margin-top: 24px;">3. Контакт</h2>
+            <p><strong>Email:</strong> privacy@outsurge.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="os-section">
+    <div class="os-container">
+        <div style="background: var(--os-soft-beige); padding: 32px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; text-align: center;">
+            <a href="{{ url_for('index') }}" class="os-btn os-btn-secondary" style="width: 100%;">Главная</a>
+            <a href="{{ url_for('terms') }}" class="os-btn os-btn-secondary" style="width: 100%;">Условия</a>
+            <a href="{{ url_for('returns') }}" class="os-btn os-btn-secondary" style="width: 100%;">Возвраты</a>
+            <a href="{{ url_for('shipping') }}" class="os-btn os-btn-secondary" style="width: 100%;">Доставка</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

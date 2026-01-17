@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Условия Использования - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Условия Использования{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container" style="max-width: 800px; margin: 0 auto;">
+        <h1>Условия Использования</h1>
+        <p style="color: var(--os-gray-600); margin-bottom: 24px;">Последнее обновление: 16.01.2026</p>
+
+        <div class="os-guide-box" style="margin-top: 32px;">
+            <h2>1. Принятие Условий</h2>
+            <p>Используя сайт OutSurge, вы принимаете эти условия использования.</p>
+
+            <h2 style="margin-top: 24px;">2. Интеллектуальная Собственность</h2>
+            <p>Все содержание сайта (логотипы, изображения, тексты) принадлежит OutSurge.</p>
+
+            <h2 style="margin-top: 24px;">6. Контакт</h2>
+            <p><strong>Email:</strong> legal@outsurge.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="os-section">
+    <div class="os-container">
+        <div style="background: var(--os-soft-beige); padding: 32px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; text-align: center;">
+            <a href="{{ url_for('index') }}" class="os-btn os-btn-secondary" style="width: 100%;">Главная</a>
+            <a href="{{ url_for('privacy') }}" class="os-btn os-btn-secondary" style="width: 100%;">Приватность</a>
+            <a href="{{ url_for('returns') }}" class="os-btn os-btn-secondary" style="width: 100%;">Возвраты</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

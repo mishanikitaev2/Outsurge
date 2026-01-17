@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Мой Профиль - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Личный Кабинет{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container">
+        <h1>Мой Профиль</h1>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-top: 32px;">
+            <div>
+                <div class="os-about-card">
+                    <h3>👤 Личная Информация</h3>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Имя:</strong> {{ user.name }}</p>
+                    <p><strong>Участник с:</strong> {{ user.created }}</p>
+                    <button class="os-btn os-btn-secondary" style="margin-top: 16px;">Редактировать Профиль</button>
+                </div>
+
+                <div class="os-about-card" style="margin-top: 24px;">
+                    <h3>📦 Мои Заказы</h3>
+                    <p style="color: var(--os-gray-600);">У вас пока нет заказов.</p>
+                </div>
+
+                <div class="os-about-card" style="margin-top: 24px;">
+                    <h3>❤️ Избранное</h3>
+                    <p style="color: var(--os-gray-600);">Вы ещё ничего не добавили в избранное.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="os-about-card">
+                    <h3>⚙️ Настройки</h3>
+                    <ul style="margin: 0; padding-left: 0; list-style: none;">
+                        <li style="padding: 12px 0; border-bottom: 1px solid var(--os-accent-beige);">
+                            <a href="#" style="color: var(--os-primary); text-decoration: none;">Изменить пароль</a>
+                        </li>
+                        <li style="padding: 12px 0; border-bottom: 1px solid var(--os-accent-beige);">
+                            <a href="#" style="color: var(--os-primary); text-decoration: none;">Подписка на новости</a>
+                        </li>
+                        <li style="padding: 12px 0;">
+                            <a href="#" style="color: var(--os-primary); text-decoration: none;">Удалить аккаунт</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="os-about-card" style="margin-top: 24px; text-align: center;">
+                    <a href="{{ url_for('logout') }}" class="os-btn os-btn-secondary" style="width: 100%;">Выход</a>
+                    <a href="{{ url_for('catalog') }}" class="os-btn os-btn-primary" style="width: 100%; margin-top: 12px;">В Каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Доставка - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Доставка{% endblock %}
+
+{% block content %}
+<section class="os-hero">
+    <div class="os-container">
+        <div style="position: relative; z-index: 2;">
+            <h1>Информация о Доставке</h1>
+            <p style="font-size: 18px; margin-bottom: 0;">Сроки, стоимость и отслеживание</p>
+        </div>
+    </div>
+</section>
+
+<section class="os-section">
+    <div class="os-container">
+        <h2 style="text-align: center; margin-bottom: 32px;">Варианты Доставки</h2>
+        <div class="os-grid">
+            <div class="os-about-card">
+                <h3>📦 Стандартная</h3>
+                <p><strong>Стоимость:</strong> €5.99</p>
+                <p><strong>Время:</strong> 5-7 дней</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>⚡ Срочная</h3>
+                <p><strong>Стоимость:</strong> €14.99</p>
+                <p><strong>Время:</strong> 2-3 дня</p>
+            </div>
+
+            <div class="os-about-card">
+                <h3>🌍 Международная</h3>
+                <p><strong>Стоимость:</strong> от €19.99</p>
+                <p><strong>Время:</strong> 10-14 дней</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="os-section">
+    <div class="os-container">
+        <div style="background: var(--os-soft-beige); padding: 32px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; text-align: center;">
+            <a href="{{ url_for('index') }}" class="os-btn os-btn-secondary" style="width: 100%;">Главная</a>
+            <a href="{{ url_for('returns') }}" class="os-btn os-btn-secondary" style="width: 100%;">Возвраты</a>
+            <a href="{{ url_for('faq') }}" class="os-btn os-btn-secondary" style="width: 100%;">FAQ</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

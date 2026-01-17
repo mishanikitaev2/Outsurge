@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление Заказа - OutSurge{% endblock %}
+
+{% block breadcrumb_title %}Оформление Заказа{% endblock %}
+
+{% block content %}
+<section class="os-section">
+    <div class="os-container" style="max-width: 800px;">
+        <h1>Оформление Заказа</h1>
+
+        <form id="checkoutForm" style="margin-top: 32px;">
+            <!-- DELIVERY INFO -->
+            <div class="os-about-card">
+                <h3>📦 Адрес Доставки</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <input type="text" placeholder="Имя" class="form-control" required>
+                    <input type="text" placeholder="Фамилия" class="form-control" required>
+                    <input type="email" placeholder="Email" class="form-control" required style="grid-column: 1/-1;">
+                    <input type="text" placeholder="Адрес" class="form-control" required style="grid-column: 1/-1;">
+                    <input type="text" placeholder="Город" class="form-control" required>
+                    <input type="text" placeholder="Почтовый код" class="form-control" required>
+                    <input type="tel" placeholder="Телефон" class="form-control" required style="grid-column: 1/-1;">
+                </div>
+            </div>
+
+            <!-- SHIPPING METHOD -->
+            <div class="os-about-card">
+                <h3>🚚 Способ Доставки</h3>
+                <label style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <input type="radio" name="shipping" value="standard" checked>
+                    <span>Стандартная (€5.99) - 5-7 дней</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 12px;">
+                    <input type="radio" name="shipping" value="express">
+                    <span>Срочная (€14.99) - 2-3 дня</span>
+                </label>
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="os-about-card">
+                <h3>💳 Оплата</h3>
+                <p style="margin-bottom: 16px;">Мы принимаем кредитные карты, PayPal и банковский перевод</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <input type="text" placeholder="Номер карты" class="form-control" required>
+                    <input type="text" placeholder="Срок действия (MM/YY)" class="form-control" required>
+                    <input type="text" placeholder="CVV" class="form-control" required>
+                    <input type="text" placeholder="Имя владельца" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="os-about-card">
+                <h3>Итого</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Товары:</span>
+                    <span>€599.94</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Доставка:</span>
+                    <span>€5.99</span>
+                </div>
+                <div style="border-top: 1px solid var(--os-accent-beige); padding-top: 12px; display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; color: var(--os-primary);">
+                    <span>Итого:</span>
+                    <span>€605.93</span>
+                </div>
+            </div>
+
+            <button type="submit" class="os-btn os-btn-primary os-btn-lg" style="width: 100%; margin-top: 20px;">Завершить Заказ</button>
+            <a href="{{ url_for('cart') }}" class="os-btn os-btn-secondary" style="width: 100%; margin-top: 12px; text-align: center; display: block;">Вернуться в Корзину</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
